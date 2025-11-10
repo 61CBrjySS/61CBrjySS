@@ -1,0 +1,206 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                    ProjectGenius Linux Installer v1.0                        ║
+║                                                                              ║
+║                  Complete Bash Port from PowerShell Original                 ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ QUICK INSTALLATION (3 Commands)                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  1. Download:
+     $ curl -O https://your-repo/install_projectgenius.sh
+
+  2. Make Executable:
+     $ chmod +x install_projectgenius.sh
+
+  3. Install:
+     $ sudo bash install_projectgenius.sh
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ WHAT GETS INSTALLED                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  System Packages (via dnf):
+    ✓ git                    - Version control
+    ✓ python3 & pip          - Python runtime
+    ✓ nodejs & npm           - JavaScript runtime
+    ✓ gcc & gcc-c++          - Compilers
+    ✓ SDL2 libraries         - Graphics/audio for Pygame
+
+  Python Packages (in virtual environment):
+    ✓ pygame                 - Game development
+    ✓ streamlit              - Web dashboard
+    ✓ openai                 - AI integration
+    ✓ pandas                 - Data analysis
+    ✓ matplotlib             - Visualization
+    ✓ requests               - HTTP client
+    ✓ cryptography           - Security
+    ✓ pyarrow                - Data processing
+
+  Frontend:
+    ✓ React Application      - Full create-react-app setup
+    ✓ All dependencies       - ~1000+ npm packages
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ PROJECT STRUCTURE                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  /opt/ProjectGenius/
+  ├── Core/                  → Streamlit dashboard (main_app.py)
+  ├── Game/                  → Pygame game (main_game.py)
+  ├── Frontend/              → React application
+  │   ├── src/
+  │   ├── public/
+  │   └── package.json
+  ├── venv/                  → Python virtual environment
+  │   └── bin/               → Python executables
+  ├── Models/                → AI/ML models
+  ├── Generated/             → Generated content
+  ├── Logs/                  → Application logs
+  ├── Configs/               → Configuration files
+  ├── Reports/               → Installation reports
+  │   └── installation_report.json
+  ├── start_projectgenius.sh → Main launcher
+  └── menu_launcher.sh       → Interactive menu
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ LAUNCHING PROJECTGENIUS                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Interactive Menu (Recommended):
+    $ sudo bash /opt/ProjectGenius/start_projectgenius.sh
+
+  Direct Component Launch:
+
+    Pygame Game:
+      $ /opt/ProjectGenius/venv/bin/python \
+        /opt/ProjectGenius/Game/main_game.py
+
+    Streamlit Dashboard:
+      $ /opt/ProjectGenius/venv/bin/streamlit run \
+        /opt/ProjectGenius/Core/main_app.py
+      → Access: http://localhost:8501
+
+    React Frontend:
+      $ cd /opt/ProjectGenius/Frontend && npm start
+      → Access: http://localhost:3000
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ CUSTOMIZATION OPTIONS                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Custom Installation Path:
+    $ sudo INSTALL_PATH=/home/user/MyProject bash install_projectgenius.sh
+
+  Force Reinstall:
+    $ sudo FORCE=true bash install_projectgenius.sh
+
+  Custom Log Location:
+    $ sudo LOG_PATH=/var/log/install.log bash install_projectgenius.sh
+
+  Combined:
+    $ sudo INSTALL_PATH=/custom/path FORCE=true \
+      LOG_PATH=/tmp/install.log bash install_projectgenius.sh
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ SYSTEM REQUIREMENTS                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Operating System:
+    ✓ Amazon Linux 2023
+    ✓ RHEL 8+
+    ✓ CentOS 8+
+    ✓ Fedora 35+
+
+  Hardware:
+    ✓ RAM: 6 GB minimum (8 GB recommended)
+    ✓ Disk: 10 GB free minimum
+    ✓ CPU: Multi-core recommended
+
+  Privileges:
+    ✓ Root/sudo access required
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ TROUBLESHOOTING                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Permission Denied:
+    → Always run with sudo: sudo bash install_projectgenius.sh
+
+  Python Package Failed:
+    → Install manually:
+      /opt/ProjectGenius/venv/bin/pip install <package-name>
+
+  React Won't Start:
+    → Reinstall dependencies:
+      cd /opt/ProjectGenius/Frontend
+      rm -rf node_modules package-lock.json
+      npm install
+
+  Pygame Won't Work:
+    → Install SDL2 libraries:
+      sudo dnf install -y SDL2-devel SDL2_image-devel \
+                          SDL2_mixer-devel SDL2_ttf-devel
+
+  Check Installation Status:
+    → View report:
+      cat /opt/ProjectGenius/Reports/installation_report.json
+    → Check logs:
+      tail -f ~/ProjectGenius_install.log
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ UNINSTALLATION                                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Complete Removal:
+    $ sudo rm -rf /opt/ProjectGenius
+    $ rm -f ~/Desktop/ProjectGenius.desktop
+    $ rm -f ~/ProjectGenius_install.log
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ DOCUMENTATION FILES                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  install_projectgenius.sh  → Main installer script (13 KB)
+  README.md                 → Complete documentation (7 KB)
+  QUICK_START.md            → Quick reference guide (3.6 KB)
+  COMPARISON.md             → PowerShell vs Bash comparison (10 KB)
+  PROJECT_SUMMARY.md        → Project overview (6 KB)
+  INSTALLATION_GUIDE.txt    → This file
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ FEATURES                                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  ✓ One-command installation
+  ✓ Automatic dependency resolution
+  ✓ Virtual environment isolation
+  ✓ Multi-component setup (Python, React, Pygame, Streamlit)
+  ✓ Interactive launcher menu
+  ✓ Desktop integration
+  ✓ Comprehensive logging
+  ✓ Installation reporting (JSON)
+  ✓ Force reinstall option
+  ✓ Custom path support
+  ✓ Error handling and recovery
+  ✓ System information capture
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ SUPPORT                                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Documentation: README.md, QUICK_START.md
+  Logs: ~/ProjectGenius_install.log
+  Report: /opt/ProjectGenius/Reports/installation_report.json
+  Issues: [Your GitHub/Support URL]
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                         Installation Complete! 🎉                            ║
+║                                                                              ║
+║              Launch with: sudo bash /opt/ProjectGenius/start_projectgenius.sh║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
